@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fagner Schuin — Websites that make the phone ring</title>
+<meta name="description" content="Web design and development for local businesses, restaurants and nonprofits. Fast, mobile-first websites built to turn visitors into calls, orders and donations.">
+<meta property="og:title" content="Fagner Schuin — Websites that make the phone ring">
+<meta property="og:description" content="Selected work: HVAC, sprinkler repair, real estate, a Brazilian burger joint and a family nonprofit.">
+<meta property="og:image" content="assets/razo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F2EFE9'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%230A0A0B'%3EFS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{background:#0A0A0B;color:#F2EFE9;margin:0}
+:root{
+  --bg:#0A0A0B; --surface:#121214; --surface-2:#18181B;
+  --text:#F2EFE9; --muted:#9A968F; --dim:#6B6862;
+  --stroke:rgba(255,255,255,.08); --stroke-2:rgba(255,255,255,.14);
+  --accent:#F0B37E;
+  --sans:'Inter Tight',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --gutter:clamp(16px,4vw,56px); --max:1280px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:999px}
+.wrap{width:min(var(--max),100% - 2*var(--gutter));margin-inline:auto}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:18px var(--gutter) 0;pointer-events:none}
+.nav-pill{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;
+  background:rgba(18,18,20,.62);border:1px solid var(--stroke);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  transition:box-shadow .35s var(--ease-out),background .35s}
+.nav.scrolled .nav-pill{background:rgba(18,18,20,.85);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.logo{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--text);color:var(--bg);font-family:var(--serif);font-style:italic;font-size:17px;margin-right:6px;transition:transform .35s var(--ease-out)}
+.logo:hover{transform:rotate(-8deg) scale(1.06)}
+.nav a.link{font-size:14px;color:var(--muted);padding:9px 16px;border-radius:999px;transition:color .2s,background .2s}
+.nav a.link:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.nav a.cta{font-size:14px;font-weight:500;padding:9px 18px;border-radius:999px;background:var(--text);color:var(--bg);margin-left:4px;display:inline-flex;gap:6px;align-items:center;transition:background .25s}
+.nav a.cta:hover{background:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 56px;overflow:hidden}
+.hero-glow{position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:1000px;max-height:1000px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(240,179,126,.20),rgba(240,179,126,.05) 55%,transparent 72%);filter:blur(20px);pointer-events:none;animation:drift 18s var(--ease-io) infinite alternate}
+@keyframes drift{to{transform:translate(-8vw,6vh) scale(1.08)}}
+.hero-ghost{position:absolute;right:calc(var(--gutter) * -0.5);top:96px;font-family:var(--serif);font-style:italic;font-size:clamp(220px,32vw,520px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(242,239,233,.07);pointer-events:none;user-select:none;letter-spacing:-.04em}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.03);font-size:13px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:#5BD68A;box-shadow:0 0 0 0 rgba(91,214,138,.6);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(91,214,138,0)}100%{box-shadow:0 0 0 0 rgba(91,214,138,0)}}
+h1{font-weight:600;font-size:clamp(52px,8.6vw,140px);line-height:.92;letter-spacing:-.048em;margin:28px 0 0;max-width:11ch}
+h1 .serif{color:var(--accent);font-size:1.08em;letter-spacing:-.02em;padding-right:.05em}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end;margin-top:40px}
+.hero-sub{font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:var(--muted);max-width:34em;margin:0}
+.hero-sub strong{color:var(--text);font-weight:500}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 10px 0 24px;border-radius:999px;font-size:15px;font-weight:500;transition:transform .35s var(--ease-out),background .25s,border-color .25s}
+.btn .chip{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease-out)}
+.btn:hover .chip{transform:rotate(45deg)}
+.btn-primary{background:var(--text);color:var(--bg)}
+.btn-primary .chip{background:var(--bg);color:var(--text)}
+.btn-primary:hover{background:var(--accent)}
+.btn-ghost{border:1px solid var(--stroke-2);background:rgba(255,255,255,.03);color:var(--text)}
+.btn-ghost .chip{background:rgba(255,255,255,.08)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3)}
+.btn-primary.down:hover .chip{transform:translateY(3px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--stroke)}
+.stat{padding:22px 24px 0 0}
+.stat + .stat{padding-left:24px;border-left:1px solid var(--stroke)}
+.stat b{display:block;font-weight:500;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* entrance */
+.js .rise{opacity:0;transform:translateY(28px);filter:blur(10px)}
+.js .ready .rise{animation:rise 1s var(--ease-out) forwards;animation-delay:calc(var(--d,0) * 80ms + 100ms)}
+@keyframes rise{to{opacity:1;transform:none;filter:blur(0)}}
+.js .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);transition-delay:calc(var(--d,0) * 90ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- wall of work marquee ---------- */
+.wall{overflow:hidden;padding:clamp(72px,10vw,140px) 0 24px;display:grid;gap:14px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.row{display:flex;gap:14px;width:max-content;will-change:transform;transform:translate3d(-33.333%,0,0)}
+.row img{width:420px;height:262px;flex:none;border-radius:14px;object-fit:cover;object-position:top;border:1px solid var(--stroke)}
+
+/* ---------- section heads ---------- */
+.section{padding:clamp(96px,12vw,168px) 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:24px}
+h2{font-weight:600;font-size:clamp(40px,5.6vw,88px);line-height:.95;letter-spacing:-.045em;margin:16px 0 0}
+h2 .serif{color:var(--accent);font-size:1.06em}
+.head p{max-width:28em;color:var(--muted);margin:0}
+
+/* ---------- stacking project cards ---------- */
+.stack{position:relative;padding-bottom:8vh}
+.slot{position:sticky;top:0;height:88vh;display:flex;justify-content:center;align-items:flex-start;padding-top:clamp(84px,11vh,112px)}
+.card{--c:#888;position:relative;top:calc(var(--i) * 22px);width:100%;transform-origin:top center;will-change:transform;
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,3vw,48px);
+  padding:clamp(20px,2.4vw,36px);border-radius:32px;border:1px solid var(--stroke-2);
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%),var(--surface);
+  box-shadow:0 -24px 60px rgba(0,0,0,.55)}
+.card-info{display:flex;flex-direction:column;padding:8px 0 4px 4px;min-width:0}
+.card-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.idx{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--text)}
+.kind{display:inline-flex;align-items:center;gap:8px}
+.kind i{width:8px;height:8px;border-radius:50%;background:var(--c);display:block}
+.card h3{font-size:clamp(30px,3vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1;margin:auto 0 10px;padding-top:32px}
+.place{font-size:14px;color:var(--muted);margin:0 0 18px}
+.card p.desc{color:#C9C5BE;margin:0 0 22px;font-size:16px;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tags span{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--stroke-2);color:#D8D4CD}
+.visit{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;padding:12px 12px 12px 20px;border-radius:999px;background:var(--text);color:var(--bg);transition:background .25s}
+.visit:hover{background:var(--c);color:#fff}
+.visit .chip{width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--text);display:grid;place-items:center;transition:transform .5s var(--ease-out)}
+.visit:hover .chip{transform:rotate(45deg)}
+.media{position:relative;min-width:0;padding-right:clamp(28px,4vw,64px);padding-bottom:28px}
+.browser{border-radius:14px;overflow:hidden;background:#1C1C1F;border:1px solid var(--stroke-2);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--stroke)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#3A3A3F;display:block}
+.bar .url{margin-left:10px;flex:1;max-width:320px;height:20px;border-radius:6px;background:#2A2A2E;font-size:11px;color:var(--muted);display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot{aspect-ratio:16/10;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.4s var(--ease-out)}
+.card:hover .shot img{transform:scale(1.03)}
+.phone{position:absolute;right:0;bottom:0;width:clamp(120px,19%,176px);aspect-ratio:9/19.2;border-radius:26px;padding:6px;background:#050506;border:1px solid var(--stroke-2);box-shadow:-20px 30px 60px rgba(0,0,0,.6);transition:transform .8s var(--ease-out)}
+.card:hover .phone{transform:translateY(-8px) rotate(-1.5deg)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:20px}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.step{padding:32px 28px 36px;border-radius:24px;border:1px solid var(--stroke);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.step .n{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--accent)}
+.step h4{font-size:22px;font-weight:600;letter-spacing:-.03em;margin:40px 0 10px}
+.step p{color:var(--muted);margin:0;font-size:15.5px}
+
+/* ---------- contact ---------- */
+.contact{position:relative;margin-top:clamp(96px,12vw,168px);padding:clamp(80px,10vw,140px) 0 48px;border-top:1px solid var(--stroke);overflow:hidden;text-align:center}
+.contact::before{content:"";position:absolute;left:50%;top:-30%;width:900px;height:900px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(240,179,126,.16),transparent 70%);pointer-events:none}
+.contact h2{font-size:clamp(56px,10vw,168px);margin:20px auto 0;max-width:10ch;position:relative}
+.contact p{color:var(--muted);max-width:30em;margin:28px auto 40px;font-size:18px;position:relative}
+.contact .actions{justify-content:center;position:relative}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:72px 0 0;font-size:13px;color:var(--dim)}
+footer a:hover{color:var(--text)}
+
+/* ---------- responsive ---------- */
+@media (max-height:780px) and (min-width:861px){
+  .slot{height:94vh;padding-top:76px}
+  .shot{aspect-ratio:16/9.2}
+  .card h3{padding-top:16px}
+}
+@media (max-width:1080px){
+  .hero-row{grid-template-columns:1fr;gap:32px}
+}
+@media (max-width:860px){
+  .nav a.link{display:none}
+  .slot{position:relative;height:auto;padding-top:20px}
+  .card{grid-template-columns:1fr;top:0;border-radius:26px}
+  .card h3{padding-top:24px}
+  .stack{display:grid;gap:4px}
+  .steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .stat:nth-child(n+3){padding-top:20px;margin-top:20px;border-top:1px solid var(--stroke)}
+}
+@media (max-width:560px){
+  .hero{padding-top:120px;padding-bottom:40px}
+  h1{font-size:clamp(46px,13.4vw,64px);letter-spacing:-.045em}
+  .actions .btn{width:100%;justify-content:space-between}
+  .row img{width:240px;height:150px;border-radius:10px}
+  .media{padding-right:44px;padding-bottom:20px}
+  .phone{width:96px;border-radius:18px;padding:4px}
+  .phone img{border-radius:14px}
+  .bar .url{display:none}
+  .hero-ghost{font-size:220px;top:90px;right:-30px;-webkit-text-stroke-color:rgba(242,239,233,.045)}
+}
+@media (max-height:820px) and (min-width:861px){
+  .hero{padding-top:112px;padding-bottom:36px}
+  h1{font-size:clamp(52px,7.4vw,120px)}
+  .hero-row{margin-top:28px}
+  .stats{margin-top:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rise,.js .reveal{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="nav" id="nav">
+  <nav class="nav-pill" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Fagner Schuin, home">FS</a>
+    <a class="link" href="#work">Work</a>
+    <a class="link" href="#process">Process</a>
+    <a class="cta contact-link" href="#contact">Start a project
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-ghost" aria-hidden="true">web</div>
+    <div class="wrap">
+      <span class="status rise" style="--d:0"><span class="dot"></span>Fagner Schuin · Taking on new projects</span>
+      <h1 id="hero-title" class="rise" style="--d:1">Websites that make the phone <span class="serif">ring.</span></h1>
+      <div class="hero-row">
+        <p class="hero-sub rise" style="--d:2">I design and build websites for <strong>local businesses, restaurants and nonprofits</strong>. They load fast, look sharp on a phone, and put the call, the order or the donation one tap away.</p>
+        <div class="actions rise" style="--d:3">
+          <a class="btn btn-primary down" href="#work">See the work <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></a>
+          <a class="btn btn-ghost contact-link" href="#contact">Start a project <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        </div>
+      </div>
+      <div class="stats rise" style="--d:4">
+        <div class="stat"><b>05</b><span>Sites live right now</span></div>
+        <div class="stat"><b>5</b><span>Industries, from AC repair to burgers</span></div>
+        <div class="stat"><b>PT / EN</b><span>Bilingual builds</span></div>
+        <div class="stat"><b>Mobile-first</b><span>Designed for the thumb</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wall" aria-label="A wall of recent work">
+    <div class="row" data-dir="1"></div>
+    <div class="row" data-dir="-1"></div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow reveal">Selected work · 2026</span>
+          <h2 id="work-title" class="reveal" style="--d:1">Five sites, <span class="serif">five</span> businesses.</h2>
+        </div>
+        <p class="reveal" style="--d:2">Every one is live. Click through and use them on your phone: that's where your customers will.</p>
+      </div>
+      <div class="stack" id="stack"></div>
+    </div>
+  </section>
+
+  <section class="section" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <span class="eyebrow reveal">How it works</span>
+      <h2 id="process-title" class="reveal" style="--d:1">Simple process, <span class="serif">no</span> surprises.</h2>
+      <div class="steps">
+        <article class="step reveal" style="--d:0"><div class="n">01</div><h4>We talk</h4><p>What you sell, who calls you, and what a good customer looks like. I write the copy around that.</p></article>
+        <article class="step reveal" style="--d:1"><div class="n">02</div><h4>I design &amp; build</h4><p>A custom design, not a template. You see the real site early and give feedback as it takes shape.</p></article>
+        <article class="step reveal" style="--d:2"><div class="n">03</div><h4>You go live</h4><p>Fast hosting, local SEO basics, and a phone number or order button that's always one tap away.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <span class="eyebrow reveal">Next up</span>
+      <h2 id="contact-title" class="reveal" style="--d:1">Let's build <span class="serif">yours.</span></h2>
+      <p class="reveal" style="--d:2">Tell me about your business and what you need the website to do. I'll reply with ideas and a clear quote.</p>
+      <div class="actions reveal" style="--d:3">
+        <a class="btn btn-primary contact-link" href="#contact">Start a project <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="btn btn-ghost" href="#work">Back to the work <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></a>
+      </div>
+      <footer>
+        <span>© 2026 Fagner Schuin</span>
+        <a href="https://github.com/fagnerschuin" target="_blank" rel="noopener">GitHub ↗</a>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ===== Edit these to update the site ===== */
+// Where "Start a project" goes. Put your email ("mailto:you@example.com"), a WhatsApp link, or a contact form URL.
+const CONTACT_URL = "https://github.com/fagnerschuin";
+
+const PROJECTS = [
+  { name: "Godbless US Handyman", place: "Winter Park & Orlando, FL", kind: "AC repair", color: "#1F63D6",
+    url: "https://gbuh-github-site.vibepreview.app/", img: "gbuh",
+    desc: "A calm, trustworthy front door for a residential AC company. The phone number is the hero, so a homeowner with a warm house can call in one tap.",
+    tags: ["Local service", "Lead generation", "Click-to-call"] },
+  { name: "Razo Sprinkler Repair", place: "North Las Vegas, NV", kind: "Irrigation", color: "#D9733F",
+    url: "https://razo-archive.vibepreview.app/", img: "razo",
+    desc: "A dusk-lit desert scene with an animated sprinkler, a live “open now” status, and a call button that's always in reach.",
+    tags: ["Custom illustration", "Animation", "Live hours"] },
+  { name: "Rockland County Real Estate", place: "Nanuet, NY", kind: "Real estate", color: "#2D5BE3",
+    url: "https://rockland-estate-hub.vibepreview.app/", img: "rockland",
+    desc: "A realtor site built for local search, with pages that speak to Nanuet and the towns around it and a free-estimate offer on every screen.",
+    tags: ["Local SEO", "Service areas", "Estimate requests"] },
+  { name: "Capivara Burgers", place: "Brazilian fast-casual", kind: "Restaurant", color: "#FFB000",
+    url: "https://capivara-sync.vibepreview.app/", img: "capivara",
+    desc: "Loud, hungry and bilingual. A full menu with prices, a PT/EN switch, a bag for orders, and payment through Cash App and Instagram.",
+    tags: ["Bilingual PT/EN", "Online menu", "Ordering"] },
+  { name: "MOU", place: "Nonprofit", kind: "Nonprofit", color: "#3E8E52",
+    url: "https://fagnerschuin.github.io/MOU/", img: "mou",
+    desc: "An editorial, hopeful landing page for a family nonprofit: food, shelter, clothing, healthcare and education, with a clear path to give.",
+    tags: ["Donations", "Storytelling", "Editorial design"] }
+];
+/* ========================================= */
+
+const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const host = u => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+document.querySelectorAll('.contact-link').forEach(a => {
+  a.href = CONTACT_URL;
+  if (/^https?:/.test(CONTACT_URL)) { a.target = '_blank'; a.rel = 'noopener'; }
+});
+
+// project cards
+const stack = document.getElementById('stack');
+stack.innerHTML = PROJECTS.map((p, i) => `
+  <div class="slot">
+    <article class="card" style="--i:${i};--c:${p.color}">
+      <div class="card-info">
+        <div class="card-top"><span class="idx">${String(i + 1).padStart(2, '0')}</span><span class="kind"><i></i>${p.kind}</span></div>
+        <h3>${p.name}</h3>
+        <p class="place">${p.place}</p>
+        <p class="desc">${p.desc}</p>
+        <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        <a class="visit" href="${p.url}" target="_blank" rel="noopener">Visit live site <span class="chip">${arrow}</span></a>
+      </div>
+      <div class="media">
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span class="url">${host(p.url)}</span></div>
+          <div class="shot"><img src="assets/${p.img}.jpg" alt="Desktop homepage of ${p.name}" width="1440" height="900" loading="${i < 2 ? 'eager' : 'lazy'}"></div>
+        </div>
+        <div class="phone"><img src="assets/${p.img}-m.jpg" alt="Mobile homepage of ${p.name}" width="520" height="1125" loading="lazy"></div>
+      </div>
+    </article>
+  </div>`).join('');
+
+// wall of work rows (tripled so edges never show)
+const rows = document.querySelectorAll('.row');
+const order = [PROJECTS, [...PROJECTS].reverse().map((p, i, a) => a[(i + 2) % a.length])];
+rows.forEach((row, r) => {
+  const set = order[r].map(p => `<a href="${p.url}" target="_blank" rel="noopener" tabindex="-1"><img src="assets/${p.img}.jpg" alt="" loading="lazy" width="420" height="262"></a>`).join('');
+  row.innerHTML = set + set + set;
+  row.setAttribute('aria-hidden', 'true');
+});
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const narrow = matchMedia('(max-width: 860px)');
+
+// entrance (fail-safe: anything not animated after 2.5s gets shown)
+setTimeout(() => document.querySelector('.hero').classList.add('ready'), 30);
+setTimeout(() => document.querySelectorAll('.rise').forEach(el => { el.style.opacity = 1; el.style.filter = 'none'; el.style.transform = 'none'; }), 1800);
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// nav shadow + scroll effects
+const nav = document.getElementById('nav');
+const wall = document.querySelector('.wall');
+const cards = [...stack.querySelectorAll('.card')];
+let ticking = false;
+function update() {
+  ticking = false;
+  nav.classList.toggle('scrolled', scrollY > 40);
+  if (reduce) return;
+  const off = (innerHeight - wall.getBoundingClientRect().top) * 0.28;
+  rows.forEach(row => row.style.transform = `translate3d(calc(-33.333% + ${off * +row.dataset.dir}px),0,0)`);
+  if (narrow.matches) { cards.forEach(c => c.style.transform = ''); return; }
+  const r = stack.getBoundingClientRect(), n = cards.length;
+  const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+  cards.forEach((card, i) => {
+    const target = 1 - (n - 1 - i) * 0.035;
+    const t = Math.min(1, Math.max(0, (p - i / n) / (1 - i / n)));
+    card.style.transform = `scale(${1 + (target - 1) * t})`;
+  });
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+addEventListener('resize', update);
+update();
+</script>
+</body>
+</html>
